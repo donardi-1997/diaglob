@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   read-only-sla:
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    if: ${{ false && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')) }} # Production suspended.
     name: Audit Shopify privacy deadlines (NO data access)
     runs-on: ubuntu-latest
     timeout-minutes: 12

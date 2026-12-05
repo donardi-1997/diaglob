@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   reconcile:
+    if: ${{ false }} # DIAGLOB production is suspended.
     name: Recheck approved Shopify billing
     runs-on: ubuntu-latest
     timeout-minutes: 55

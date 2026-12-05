@@ -34,7 +34,9 @@ def test_backend_validation_runs_read_only_shopify_source_preflight():
 def test_production_deployment_requires_shopify_source_validation():
     workflow = yaml.safe_load((ROOT / ".github/workflows/deploy-production.yml").read_text(encoding="utf-8"))
     jobs = workflow["jobs"]
-    assert jobs["deploy"]["needs"] == "validate"
+    assert set(jobs["deploy"]["needs"]) == {"validate", "frontend"}
+    assert jobs["deploy"]["if"] == "${{ false }}"
+    assert "continue-on-error" not in jobs["frontend"]
     gate = next((step for step in jobs["validate"]["steps"]
                  if step.get("name") == "Shopify review source preflight"), None)
     assert gate is not None
